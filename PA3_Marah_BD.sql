@@ -1,14 +1,23 @@
--- ============================================================
--- PROYECTO: MARAH - Sitio web para la venta de kefir
--- PA3 - Programacion Web Basica | ISIL | Periodo 2026-20
--- Motor: MySQL 8.0 | Motor de almacenamiento: InnoDB
--- Profesor: LUIGGUI ENRIQUE YNGA BECERRA
--- Alumno: ADRIAN MOISES BASURCO CASTRO
--- ============================================================
+-- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
+--
+-- Host: 127.0.0.1    Database: marah_db
+-- ------------------------------------------------------
+-- Server version	8.0.46
 
--- Ejecutar este script en MySQL Workbench o un cliente compatible.
--- IMPORTANTE: si ya existe una base de datos llamada marah_db,
--- se eliminara y se creara nuevamente desde cero.
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `categorias`
+--
 
 DROP DATABASE IF EXISTS marah_db;
 CREATE DATABASE marah_db
@@ -17,184 +26,243 @@ CREATE DATABASE marah_db
 
 USE marah_db;
 
--- 1. TABLA: categorias
--- Almacena las categorias de los productos de Marah.
 
-CREATE TABLE categorias (
-    id_categoria INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(60) NOT NULL,
-    descripcion VARCHAR(255),
-    activo TINYINT(1) NOT NULL DEFAULT 1,
-    CONSTRAINT uq_categorias_nombre UNIQUE (nombre),
-    CONSTRAINT chk_categorias_activo CHECK (activo IN (0, 1))
-) ENGINE = InnoDB;
+DROP TABLE IF EXISTS `categorias`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `categorias` (
+  `id_categoria` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `descripcion` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id_categoria`),
+  UNIQUE KEY `uq_categorias_nombre` (`nombre`),
+  CONSTRAINT `chk_categorias_activo` CHECK ((`activo` in (0,1)))
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
--- 2. TABLA: productos
--- Almacena las presentaciones, precios y stock del catalogo.
+--
+-- Dumping data for table `categorias`
+--
 
-CREATE TABLE productos (
-    id_producto INT AUTO_INCREMENT PRIMARY KEY,
-    id_categoria INT NOT NULL,
-    nombre VARCHAR(100) NOT NULL,
-    descripcion VARCHAR(255),
-    presentacion VARCHAR(50) NOT NULL,
-    precio DECIMAL(10,2) NOT NULL,
-    stock INT NOT NULL DEFAULT 0,
-    activo TINYINT(1) NOT NULL DEFAULT 1,
-    fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_productos_categorias
-        FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
-    CONSTRAINT chk_productos_precio CHECK (precio > 0),
-    CONSTRAINT chk_productos_stock CHECK (stock >= 0),
-    CONSTRAINT chk_productos_activo CHECK (activo IN (0, 1))
-) ENGINE = InnoDB;
+LOCK TABLES `categorias` WRITE;
+/*!40000 ALTER TABLE `categorias` DISABLE KEYS */;
+INSERT INTO `categorias` VALUES (1,'Bebidas','Kefir de leche listo para consumir.',1),(2,'Sabores','Kefir de leche con diferentes sabores.',1),(3,'Cultivo','Granos de kefir para preparar en casa.',1);
+/*!40000 ALTER TABLE `categorias` ENABLE KEYS */;
+UNLOCK TABLES;
 
-CREATE INDEX idx_productos_categoria ON productos(id_categoria);
-CREATE INDEX idx_productos_nombre ON productos(nombre);
+--
+-- Table structure for table `clientes`
+--
 
--- 3. TABLA: clientes
--- Almacena los datos de las personas que realizan pedidos.
+DROP TABLE IF EXISTS `clientes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `clientes` (
+  `id_cliente` int NOT NULL AUTO_INCREMENT,
+  `nombres` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `apellidos` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `telefono` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `correo` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `direccion` varchar(180) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fecha_registro` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_cliente`),
+  UNIQUE KEY `uq_clientes_telefono` (`telefono`),
+  UNIQUE KEY `uq_clientes_correo` (`correo`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE clientes (
-    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
-    nombres VARCHAR(80) NOT NULL,
-    apellidos VARCHAR(80) NOT NULL,
-    telefono VARCHAR(20) NOT NULL,
-    correo VARCHAR(120),
-    direccion VARCHAR(180),
-    fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT uq_clientes_telefono UNIQUE (telefono),
-    CONSTRAINT uq_clientes_correo UNIQUE (correo)
-) ENGINE = InnoDB;
+--
+-- Dumping data for table `clientes`
+--
 
--- 4. TABLA: pedidos
--- Registra los pedidos realizados por los clientes.
+LOCK TABLES `clientes` WRITE;
+/*!40000 ALTER TABLE `clientes` DISABLE KEYS */;
+INSERT INTO `clientes` VALUES (1,'Lucia','Ramirez Soto','999111222','lucia.ramirez@email.com','Miraflores, Lima','2026-12-09 19:43:01'),(2,'Carlos','Mendoza Ruiz','999222333','carlos.mendoza@email.com','Surco, Lima','2026-12-09 19:43:01'),(3,'Valeria','Torres Diaz','999333444','valeria.torres@email.com','San Borja, Lima','2026-12-09 19:43:01'),(4,'Jorge','Paredes Leon','999444555','jorge.paredes@email.com','San Miguel, Lima','2026-12-09 19:43:01');
+/*!40000 ALTER TABLE `clientes` ENABLE KEYS */;
+UNLOCK TABLES;
 
-CREATE TABLE pedidos (
-    id_pedido INT AUTO_INCREMENT PRIMARY KEY,
-    id_cliente INT NOT NULL,
-    fecha_pedido DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    direccion_entrega VARCHAR(180) NOT NULL,
-    estado ENUM(
-        'Pendiente',
-        'Confirmado',
-        'Preparando',
-        'Enviado',
-        'Entregado',
-        'Cancelado'
-    ) NOT NULL DEFAULT 'Pendiente',
-    total DECIMAL(10,2) NOT NULL DEFAULT 0.00,
-    observaciones VARCHAR(255),
-    CONSTRAINT fk_pedidos_clientes
-        FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
-    CONSTRAINT chk_pedidos_total CHECK (total >= 0)
-) ENGINE = InnoDB;
+--
+-- Table structure for table `contactos`
+--
 
-CREATE INDEX idx_pedidos_cliente ON pedidos(id_cliente);
-CREATE INDEX idx_pedidos_fecha ON pedidos(fecha_pedido);
+DROP TABLE IF EXISTS `contactos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `contactos` (
+  `id_contacto` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `correo` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `telefono` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `asunto` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mensaje` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fecha_envio` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `estado` enum('Nuevo','En revision','Atendido') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Nuevo',
+  PRIMARY KEY (`id_contacto`),
+  KEY `idx_contactos_fecha` (`fecha_envio`),
+  KEY `idx_contactos_estado` (`estado`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
--- 5. TABLA: detalle_pedido
--- Registra los productos, cantidades y precios de cada pedido.
+--
+-- Dumping data for table `contactos`
+--
 
-CREATE TABLE detalle_pedido (
-    id_detalle INT AUTO_INCREMENT PRIMARY KEY,
-    id_pedido INT NOT NULL,
-    id_producto INT NOT NULL,
-    cantidad INT NOT NULL,
-    precio_unitario DECIMAL(10,2) NOT NULL,
-    subtotal DECIMAL(10,2) NOT NULL,
-    CONSTRAINT fk_detalle_pedidos
-        FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido)
-        ON UPDATE CASCADE
-        ON DELETE CASCADE,
-    CONSTRAINT fk_detalle_productos
-        FOREIGN KEY (id_producto) REFERENCES productos(id_producto)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
-    CONSTRAINT uq_detalle_pedido_producto UNIQUE (id_pedido, id_producto),
-    CONSTRAINT chk_detalle_cantidad CHECK (cantidad > 0),
-    CONSTRAINT chk_detalle_precio CHECK (precio_unitario > 0),
-    CONSTRAINT chk_detalle_subtotal CHECK (subtotal > 0)
-) ENGINE = InnoDB;
+LOCK TABLES `contactos` WRITE;
+/*!40000 ALTER TABLE `contactos` DISABLE KEYS */;
+INSERT INTO `contactos` VALUES (1,'Ana Flores','ana.flores@email.com','988111222','Consulta sobre el kefir','Deseo conocer los beneficios y la conservacion del producto.','2026-12-09 19:43:01','Nuevo'),(2,'Pedro Salas','pedro.salas@email.com','988222333','Disponibilidad','Quisiera saber si tienen granos de kefir disponibles.','2026-12-09 19:43:01','Atendido');
+/*!40000 ALTER TABLE `contactos` ENABLE KEYS */;
+UNLOCK TABLES;
 
-CREATE INDEX idx_detalle_producto ON detalle_pedido(id_producto);
+--
+-- Table structure for table `detalle_pedido`
+--
 
--- 6. TABLA: contactos
--- Almacena los mensajes enviados desde el formulario de contacto.
+DROP TABLE IF EXISTS `detalle_pedido`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `detalle_pedido` (
+  `id_detalle` int NOT NULL AUTO_INCREMENT,
+  `id_pedido` int NOT NULL,
+  `id_producto` int NOT NULL,
+  `cantidad` int NOT NULL,
+  `precio_unitario` decimal(10,2) NOT NULL,
+  `subtotal` decimal(10,2) NOT NULL,
+  PRIMARY KEY (`id_detalle`),
+  UNIQUE KEY `uq_detalle_pedido_producto` (`id_pedido`,`id_producto`),
+  KEY `idx_detalle_producto` (`id_producto`),
+  CONSTRAINT `fk_detalle_pedidos` FOREIGN KEY (`id_pedido`) REFERENCES `pedidos` (`id_pedido`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_detalle_productos` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `chk_detalle_cantidad` CHECK ((`cantidad` > 0)),
+  CONSTRAINT `chk_detalle_precio` CHECK ((`precio_unitario` > 0)),
+  CONSTRAINT `chk_detalle_subtotal` CHECK ((`subtotal` > 0))
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE contactos (
-    id_contacto INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    correo VARCHAR(120) NOT NULL,
-    telefono VARCHAR(20),
-    asunto VARCHAR(120) NOT NULL,
-    mensaje TEXT NOT NULL,
-    fecha_envio DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    estado ENUM('Nuevo', 'En revision', 'Atendido')
-        NOT NULL DEFAULT 'Nuevo'
-) ENGINE = InnoDB;
+--
+-- Dumping data for table `detalle_pedido`
+--
 
-CREATE INDEX idx_contactos_fecha ON contactos(fecha_envio);
-CREATE INDEX idx_contactos_estado ON contactos(estado);
+LOCK TABLES `detalle_pedido` WRITE;
+/*!40000 ALTER TABLE `detalle_pedido` DISABLE KEYS */;
+INSERT INTO `detalle_pedido` VALUES (1,1,1,2,15.00,30.00),(2,1,3,1,20.00,20.00),(3,2,2,1,28.00,28.00),(4,3,2,1,28.00,28.00);
+/*!40000 ALTER TABLE `detalle_pedido` ENABLE KEYS */;
+UNLOCK TABLES;
 
--- 7. DATOS DE PRUEBA
--- Se insertan como maximo 10 registros por tabla.
+--
+-- Table structure for table `pedidos`
+--
 
--- Categorias: 3 registros
-INSERT INTO categorias (nombre, descripcion) VALUES
-('Bebidas', 'Kefir de leche listo para consumir.'),
-('Sabores', 'Kefir de leche con diferentes sabores.'),
-('Cultivo', 'Granos de kefir para preparar en casa.');
+DROP TABLE IF EXISTS `pedidos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `pedidos` (
+  `id_pedido` int NOT NULL AUTO_INCREMENT,
+  `id_cliente` int NOT NULL,
+  `fecha_pedido` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `direccion_entrega` varchar(180) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `estado` enum('Pendiente','Confirmado','Preparando','Enviado','Entregado','Cancelado') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Pendiente',
+  `total` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `observaciones` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`id_pedido`),
+  KEY `idx_pedidos_cliente` (`id_cliente`),
+  KEY `idx_pedidos_fecha` (`fecha_pedido`),
+  CONSTRAINT `fk_pedidos_clientes` FOREIGN KEY (`id_cliente`) REFERENCES `clientes` (`id_cliente`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `chk_pedidos_total` CHECK ((`total` >= 0))
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
--- Productos: 5 registros
-INSERT INTO productos
-(id_categoria, nombre, descripcion, presentacion, precio, stock) VALUES
-(1, 'Kefir natural', 'Kefir de leche de sabor natural.', '500 ml', 15.00, 12),
-(1, 'Kefir natural familiar', 'Presentacion familiar de kefir natural.', '1 litro', 28.00, 10),
-(2, 'Kefir de fresa', 'Kefir de leche con sabor a fresa.', '500 ml', 20.00, 8),
-(2, 'Kefir de arandanos', 'Kefir de leche con sabor a arandanos.', '500 ml', 22.00, 7),
-(3, 'Granos de kefir', 'Granos de cultivo para preparar kefir en casa.', '20 gramos', 18.00, 15);
+--
+-- Dumping data for table `pedidos`
+--
 
--- Clientes: 4 registros
-INSERT INTO clientes
-(nombres, apellidos, telefono, correo, direccion) VALUES
-('Lucia', 'Ramirez Soto', '999111222', 'lucia.ramirez@email.com', 'Miraflores, Lima'),
-('Carlos', 'Mendoza Ruiz', '999222333', 'carlos.mendoza@email.com', 'Surco, Lima'),
-('Valeria', 'Torres Diaz', '999333444', 'valeria.torres@email.com', 'San Borja, Lima'),
-('Jorge', 'Paredes Leon', '999444555', 'jorge.paredes@email.com', 'San Miguel, Lima');
+LOCK TABLES `pedidos` WRITE;
+/*!40000 ALTER TABLE `pedidos` DISABLE KEYS */;
+INSERT INTO `pedidos` VALUES (1,1,'2026-10-20 10:30:00','Miraflores, Lima','Entregado',50.00,'Entrega realizada correctamente.'),(2,2,'2026-10-21 15:00:00','Surco, Lima','Preparando',28.00,'Coordinar horario de entrega.'),(3,3,'2026-12-09 19:43:02','San Borja, Lima','Pendiente',28.00,'Pedido registrado mediante el procedimiento almacenado.');
+/*!40000 ALTER TABLE `pedidos` ENABLE KEYS */;
+UNLOCK TABLES;
 
--- Pedidos: 2 registros de prueba
-INSERT INTO pedidos
-(id_cliente, fecha_pedido, direccion_entrega, estado, total, observaciones) VALUES
-(1, '2026-10-20 10:30:00', 'Miraflores, Lima', 'Entregado', 50.00, 'Entrega realizada correctamente.'),
-(2, '2026-10-21 15:00:00', 'Surco, Lima', 'Preparando', 28.00, 'Coordinar horario de entrega.');
+--
+-- Table structure for table `productos`
+--
 
--- Detalles: 3 registros de prueba
-INSERT INTO detalle_pedido
-(id_pedido, id_producto, cantidad, precio_unitario, subtotal) VALUES
-(1, 1, 2, 15.00, 30.00),
-(1, 3, 1, 20.00, 20.00),
-(2, 2, 1, 28.00, 28.00);
+DROP TABLE IF EXISTS `productos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `productos` (
+  `id_producto` int NOT NULL AUTO_INCREMENT,
+  `id_categoria` int NOT NULL,
+  `nombre` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `descripcion` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `presentacion` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `precio` decimal(10,2) NOT NULL,
+  `stock` int NOT NULL DEFAULT '0',
+  `activo` tinyint(1) NOT NULL DEFAULT '1',
+  `fecha_registro` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `imagen` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT 'img/kefir-1litro.png',
+  PRIMARY KEY (`id_producto`),
+  KEY `idx_productos_categoria` (`id_categoria`),
+  KEY `idx_productos_nombre` (`nombre`),
+  CONSTRAINT `fk_productos_categorias` FOREIGN KEY (`id_categoria`) REFERENCES `categorias` (`id_categoria`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `chk_productos_activo` CHECK ((`activo` in (0,1))),
+  CONSTRAINT `chk_productos_precio` CHECK ((`precio` > 0)),
+  CONSTRAINT `chk_productos_stock` CHECK ((`stock` >= 0))
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
--- Contactos: 2 registros de prueba
-INSERT INTO contactos
-(nombre, correo, telefono, asunto, mensaje, estado) VALUES
-('Ana Flores', 'ana.flores@email.com', '988111222',
- 'Consulta sobre el kefir', 'Deseo conocer los beneficios y la conservacion del producto.', 'Nuevo'),
-('Pedro Salas', 'pedro.salas@email.com', '988222333',
- 'Disponibilidad', 'Quisiera saber si tienen granos de kefir disponibles.', 'Atendido');
+--
+-- Dumping data for table `productos`
+--
 
--- 8. PROCEDIMIENTO ALMACENADO
--- Registra un pedido de un producto, valida el stock,
--- guarda el detalle, descuenta las unidades y calcula el total.
+LOCK TABLES `productos` WRITE;
+/*!40000 ALTER TABLE `productos` DISABLE KEYS */;
+INSERT INTO `productos` VALUES (1,1,'Kéfir natural','Kéfir de leche de sabor natural.','500 ml',15.00,12,1,'2026-12-09 19:43:01','img/productos/kefir-natural.png'),(2,1,'Kéfir natural familiar','Presentacion familiar de kéfir natural.','1 litro',28.00,9,1,'2026-12-09 19:43:01','img/productos/kefir-natural.png'),(3,2,'Kéfir de fresa','Kéfir de leche con sabor a fresa.','500 ml',20.00,8,1,'2026-12-09 19:43:01','img/productos/kefir-fresa.png'),(4,2,'Kéfir de arandanos','Kéfir de leche con sabor a arandanos.','500 ml',22.00,7,1,'2026-12-09 19:43:01','img/productos/kefir-arandanos.png'),(5,3,'Granos de kéfir','Granos de cultivo para preparar kéfir en casa.','20 gramos',18.00,15,1,'2026-12-09 19:43:01','img/kefir-1litro.png'),(6,2,'Kéfir de mango','Kéfir de leche con sabor a mango','500 ml',23.00,5,1,'2026-12-09 21:42:16','img/productos/kefir-mango.png'),(7,2,'Kéfir de maracuyá','Kéfir de leche sabor a maracuyá','500 ml',26.00,10,1,'2026-12-09 21:54:34','img/productos/kefir-maracuya.png'),(8,2,'Kéfir de sandía','Kéfir de leche sabor sandía','500 ml',26.00,10,1,'2026-12-09 21:55:39','img/productos/kefir-sandia.png');
+/*!40000 ALTER TABLE `productos` ENABLE KEYS */;
+UNLOCK TABLES;
 
-DELIMITER //
+--
+-- Table structure for table `usuarios`
+--
 
-CREATE PROCEDURE sp_registrar_pedido (
+DROP TABLE IF EXISTS `usuarios`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `usuarios` (
+  `id_usuario` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `correo` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `estado` tinyint(1) NOT NULL DEFAULT '1',
+  `fecha_registro` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_usuario`),
+  UNIQUE KEY `correo` (`correo`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `usuarios`
+--
+
+LOCK TABLES `usuarios` WRITE;
+/*!40000 ALTER TABLE `usuarios` DISABLE KEYS */;
+
+/*!40000 ALTER TABLE `usuarios` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Dumping routines for database 'marah_db'
+--
+/*!50003 DROP PROCEDURE IF EXISTS `sp_registrar_pedido` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_registrar_pedido`(
     IN p_id_cliente INT,
     IN p_id_producto INT,
     IN p_cantidad INT,
@@ -280,59 +348,44 @@ BEGIN
     WHERE id_producto = p_id_producto;
 
     COMMIT;
-END //
-
+END ;;
 DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `sp_validar_usuario` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_validar_usuario`(
+    IN p_correo VARCHAR(100)
+)
+BEGIN
+    SELECT id_usuario, nombre, correo, password
+    FROM usuarios
+    WHERE correo = p_correo
+      AND estado = TRUE;
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
--- 9. PRUEBA DEL PROCEDIMIENTO ALMACENADO
--- Registra un pedido de prueba para el cliente 3.
--- El stock del producto 2 se reduce en una unidad.
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
-CALL sp_registrar_pedido(
-    3,
-    2,
-    1,
-    'San Borja, Lima',
-    'Pedido registrado mediante el procedimiento almacenado.',
-    @nuevo_pedido
-);
-
-SELECT @nuevo_pedido AS id_pedido_generado;
-
--- 10. CONSULTAS DE VERIFICACION
-
--- Ver el catalogo con su categoria.
-SELECT
-    p.id_producto,
-    p.nombre AS producto,
-    c.nombre AS categoria,
-    p.presentacion,
-    p.precio,
-    p.stock,
-    p.activo
-FROM productos p
-INNER JOIN categorias c ON p.id_categoria = c.id_categoria
-ORDER BY c.nombre, p.nombre;
-
--- Ver los pedidos con los datos del cliente.
-SELECT
-    pe.id_pedido,
-    CONCAT(cl.nombres, ' ', cl.apellidos) AS cliente,
-    pe.fecha_pedido,
-    pe.estado,
-    pe.total
-FROM pedidos pe
-INNER JOIN clientes cl ON pe.id_cliente = cl.id_cliente
-ORDER BY pe.fecha_pedido DESC;
-
--- Ver el detalle de los pedidos.
-SELECT
-    dp.id_pedido,
-    pr.nombre AS producto,
-    dp.cantidad,
-    dp.precio_unitario,
-    dp.subtotal
-FROM detalle_pedido dp
-INNER JOIN productos pr ON dp.id_producto = pr.id_producto
-ORDER BY dp.id_pedido;
-
+-- Dump completed on 2026-12-09 23:24:56
