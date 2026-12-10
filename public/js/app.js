@@ -1,4 +1,26 @@
 let productos = [];
+
+function obtenerImagenProducto(producto) {
+    if (producto.imagen && producto.imagen.trim() !== '') {
+        return producto.imagen;
+    }
+
+    const texto = `${producto.nombre || ''} ${producto.categoria || ''}`
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    if (texto.includes('arandano')) return 'img/productos/kefir-arandanos.png';
+    if (texto.includes('fresa')) return 'img/productos/kefir-fresa.png';
+    if (texto.includes('mango')) return 'img/productos/kefir-mango.png';
+    if (texto.includes('maracuya')) return 'img/productos/kefir-maracuya.png';
+    if (texto.includes('sandia')) return 'img/productos/kefir-sandia.png';
+    if (texto.includes('natural')) return 'img/productos/kefir-natural.png';
+    if (texto.includes('granos')) return 'img/productos/granos-kefir.png';
+
+    return 'img/kefir-1litro.png';
+}
+
 async function cargarProductos() {
     const respuesta = await fetch('api/productos');
     const resultado = await respuesta.json();
@@ -10,17 +32,16 @@ async function cargarProductos() {
 }
 
 function mostrarCaralogo(lista) {
-
     const contenedor = document.getElementById('lista-productos');
     contenedor.innerHTML = '';
 
     lista.forEach(producto => {
-
         const hayStock = producto.stock > 0;
+        const imagenSrc = obtenerImagenProducto(producto);
 
         contenedor.innerHTML += `
             <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-stone-200 transition hover:-transtone-y-1 hover:shadow-lg">
-                <img src="img/kefir-1litro.png" alt="${producto.nombre}" class="h-36 w-full bg-brand-50 object-contain p-2">
+                <img src="${imagenSrc}" alt="${producto.nombre}" class="h-36 w-full bg-brand-50 object-contain p-2">
                 <div class="p-5">
                     <p class="text-xs font-semibold text-brand-600">${producto.categoria}</p>
                     <h3 class="mt-1 font-semibold text-stone-900">${producto.nombre} ${producto.presentacion}</h3>
@@ -35,7 +56,6 @@ function mostrarCaralogo(lista) {
 }
 
 function mostrarTabla(lista) {
-
     const tabla = document.getElementById('tabla');
     tabla.innerHTML = '';
 
@@ -45,11 +65,10 @@ function mostrarTabla(lista) {
             <td colspan="4" class="p-3 text-center text-stone-500">No se encontraron productos</td>
         </tr>
     `;
-        return
+        return;
     }
 
     lista.forEach(producto => {
-
         tabla.innerHTML += `
             <tr class="transition hover:bg-brand-50">
                   <td class="p-3 font-medium text-stone-900">${producto.nombre} ${producto.presentacion}</td>
