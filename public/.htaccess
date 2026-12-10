@@ -1,7 +1,13 @@
 DirectoryIndex index.html index.php
 RewriteEngine On
 
+ #Rutas amigables para las páginas HTML
+RewriteRule ^login/?$ login.html [L]
+RewriteRule ^admin/?$ admin.html [L]
+
+ #Enviar las demás rutas al router de PHP
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
 
-RewriteRule ^ index.php [QSA,L] 
+
